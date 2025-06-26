@@ -1,0 +1,90 @@
+<form (ngSubmit)="submit()">
+  <h2>Cost of Living Calculator</h2>
+
+  <label>City:</label>
+  <select [(ngModel)]="form.city" name="city">
+    <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+  </select>
+
+  <label>Accommodation:</label>
+  <select [(ngModel)]="form.accommodation_type" name="acc">
+    <option>Own apartment</option>
+    <option>Share house</option>
+  </select>
+
+  <label>Location:</label>
+  <select [(ngModel)]="form.location" name="location">
+    <option>City Center</option>
+    <option>Suburbs</option>
+  </select>
+
+  <label>Meals out per week:</label>
+  <div>
+    Breakfast:
+    <input type="number" [(ngModel)]="form.meals_out.breakfast" name="bfast">
+    Lunch:
+    <input type="number" [(ngModel)]="form.meals_out.lunch" name="lunch">
+    Dinner:
+    <input type="number" [(ngModel)]="form.meals_out.dinner" name="dinner">
+  </div>
+
+  <label>Food Budget:</label>
+  <select [(ngModel)]="form.food_budget" name="food">
+    <option>$</option>
+    <option>$$</option>
+    <option>$$$</option>
+  </select>
+
+  <label>Transport:</label>
+  <select [(ngModel)]="form.transport_frequency" name="transport">
+    <option>Never</option>
+    <option>Rarely</option>
+    <option>Sometimes</option>
+    <option>Often</option>
+    <option>Everyday</option>
+  </select>
+
+  <label>Social:</label>
+  <select [(ngModel)]="form.social_frequency" name="social">
+    <option>Never</option>
+    <option>Once a Month</option>
+    <option>Occasionally</option>
+    <option>Every Week</option>
+    <option>More than once a week</option>
+  </select>
+
+  <label>Phone Plan:</label>
+  <select [(ngModel)]="form.phone_plan_budget" name="phone">
+    <option>$</option>
+    <option>$$</option>
+    <option>$$$</option>
+  </select>
+
+  <label>Exercise:</label>
+  <select [(ngModel)]="form.exercise_type" name="exercise">
+    <option>No exercise</option>
+    <option>Team sports</option>
+    <option>Gym</option>
+  </select>
+
+  <label>Clothing items/month:</label>
+  <input type="number" [(ngModel)]="form.clothing_items" name="clothes">
+
+  <label>Clothing Budget:</label>
+  <select [(ngModel)]="form.clothing_budget" name="clothbudget">
+    <option>$</option>
+    <option>$$</option>
+    <option>$$$</option>
+  </select>
+
+  <button type="submit">Calculate</button>
+</form>
+
+<div *ngIf="result">
+  <h3>Estimated Monthly Cost: ${{ result.total_monthly_cost }}</h3>
+  <ul>
+    <li *ngFor="let key of objectKeys(result.monthly_costs)">
+      {{ key }}: ${{ result.monthly_costs[key] }}
+    </li>
+  </ul>
+</div>
