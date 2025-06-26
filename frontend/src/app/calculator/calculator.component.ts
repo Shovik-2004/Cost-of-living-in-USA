@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-
 @Component({
   selector: 'app-calculator',
   templateUrl: './calculator.component.html',
+  standalone: false,
   styleUrls: ['./calculator.component.scss']
 })
 export class CalculatorComponent {
@@ -28,11 +28,11 @@ export class CalculatorComponent {
   objectKeys = Object.keys;
 
   constructor(private http: HttpClient) {
-    this.http.get<any>('http://127.0.0.1:8000/api/cities/').subscribe(res => {
-      this.cities = res.cities;
-      if (this.cities.length > 0) this.form.city = this.cities[0];
-    });
-  }
+  this.http.get<any>('http://127.0.0.1:8000/api/cities/').subscribe(res => {
+    this.cities = res.cities;
+    if (this.cities.length > 0) this.form.city = this.cities[0];
+  });
+}
 
   submit() {
     this.http.post('http://127.0.0.1:8000/api/calculate/', this.form).subscribe(res => {

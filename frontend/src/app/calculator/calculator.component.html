@@ -6,7 +6,7 @@
     <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
   </select>
 
-  <label>Accommodation:</label>
+  <label>Accommodation Type:</label>
   <select [(ngModel)]="form.accommodation_type" name="acc">
     <option>Own apartment</option>
     <option>Share house</option>
@@ -18,15 +18,15 @@
     <option>Suburbs</option>
   </select>
 
-  <label>Meals out per week:</label>
-  <div>
-    Breakfast:
-    <input type="number" [(ngModel)]="form.meals_out.breakfast" name="bfast">
-    Lunch:
-    <input type="number" [(ngModel)]="form.meals_out.lunch" name="lunch">
-    Dinner:
-    <input type="number" [(ngModel)]="form.meals_out.dinner" name="dinner">
-  </div>
+  <h3>Meals Out Per Week</h3>
+  <label>Breakfast:</label>
+  <input type="number" [(ngModel)]="form.meals_out.breakfast" name="bfast">
+
+  <label>Lunch:</label>
+  <input type="number" [(ngModel)]="form.meals_out.lunch" name="lunch">
+
+  <label>Dinner:</label>
+  <input type="number" [(ngModel)]="form.meals_out.dinner" name="dinner">
 
   <label>Food Budget:</label>
   <select [(ngModel)]="form.food_budget" name="food">
@@ -35,7 +35,7 @@
     <option>$$$</option>
   </select>
 
-  <label>Transport:</label>
+  <label>Public Transport Frequency:</label>
   <select [(ngModel)]="form.transport_frequency" name="transport">
     <option>Never</option>
     <option>Rarely</option>
@@ -44,7 +44,7 @@
     <option>Everyday</option>
   </select>
 
-  <label>Social:</label>
+  <label>Social Frequency:</label>
   <select [(ngModel)]="form.social_frequency" name="social">
     <option>Never</option>
     <option>Once a Month</option>
@@ -53,21 +53,21 @@
     <option>More than once a week</option>
   </select>
 
-  <label>Phone Plan:</label>
+  <label>Phone Plan Budget:</label>
   <select [(ngModel)]="form.phone_plan_budget" name="phone">
     <option>$</option>
     <option>$$</option>
     <option>$$$</option>
   </select>
 
-  <label>Exercise:</label>
+  <label>Exercise Type:</label>
   <select [(ngModel)]="form.exercise_type" name="exercise">
     <option>No exercise</option>
     <option>Team sports</option>
     <option>Gym</option>
   </select>
 
-  <label>Clothing items/month:</label>
+  <label>Clothing Items per Month:</label>
   <input type="number" [(ngModel)]="form.clothing_items" name="clothes">
 
   <label>Clothing Budget:</label>
@@ -77,7 +77,7 @@
     <option>$$$</option>
   </select>
 
-  <button type="submit">Calculate</button>
+  <button type="submit">Calculate Costs</button>
 </form>
 
 <div *ngIf="result">
